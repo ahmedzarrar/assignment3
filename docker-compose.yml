@@ -1,3 +1,5 @@
+name: studyplanner
+
 services:
   db:
     image: postgres:16
