@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16
+    container_name: sp-db
+    environment:
+      POSTGRES_DB: studyplanner
+      POSTGRES_USER: sp
+      POSTGRES_PASSWORD: sp_pass
+    volumes:
+      - sp-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sp -d studyplanner"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks:
+      - sp-net
+
+  web:
+    build: .
+    container_name: sp-web
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: studyplanner
+      DB_USER: sp
+      DB_PASSWORD: sp_pass
+      SECRET_KEY: change-me-in-prod
+    ports:
+      - "8000:5000"
+    restart: unless-stopped
+    networks:
+      - sp-net
+
+networks:
+  sp-net:
+    name: sp-net
+
+volumes:
+  sp-data:
