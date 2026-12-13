@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         // CHANGE: your GitHub username and the name of your test repo
-        TEST_REPO = 'https://github.com/ahmedzarrar/studyplanner-a3-tests.git'
+        TEST_REPO = 'https://github.com/ahmedzarrar/assignment3_test.git'
     }
 
     stages {
